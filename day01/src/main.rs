@@ -36,7 +36,11 @@ fn real_ids() -> Vec<u32> {
 
     reader
         .lines()
-        .map(|line| line.unwrap().parse::<u32>().unwrap())
+        .map(|line| {
+            line.expect("could not read line.")
+                .parse::<u32>()
+                .expect("line was not a number.")
+        })
         .collect::<Vec<u32>>()
 }
 
